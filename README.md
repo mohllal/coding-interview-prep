@@ -34,7 +34,8 @@ Inside each pattern folder:
 | 11  | [Tree Depth First Search](./11-tree-depth-first-search/README.md)                       | 7        |
 | 13  | [Matrix Traversal](./13-matrix-traversal/README.md)                                     | 5        |
 | 14  | [Two Heaps](./14-two-heaps/README.md)                                                   | 4        |
-| 18  | [Top K Elements](./18-top-k-elements/README.md)                                         | 1        |
+| 16  | [Modified Binary Search](./16-modified-binary-search/README.md)                         | 12       |
+| 18  | [Top K Elements](./18-top-k-elements/README.md)                                         | 14       |
 | 29  | [Prefix Sum](./29-prefix-sum/README.md)                                                 | 7        |
 | 33  | [Miscellaneous](./33-miscellaneous/README.md)                                           | 1        |
 
