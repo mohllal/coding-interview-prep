@@ -58,7 +58,7 @@ If `nums[left] <= nums[mid]`, the left half is sorted. Check if `target` falls i
 
 </details>
 
-## Solution
+## Solution 1: Sorted-half test
 
 ### Intuition
 
@@ -132,5 +132,93 @@ class Solution:
                 else:
                     right = mid - 1
 
+        return -1
+```
+
+## Solution 2: Find rotation point, then binary search each half
+
+### Intuition
+
+A rotated sorted array is two sorted subarrays glued at the rotation point (the index of the minimum):
+
+```plaintext
+[4, 5, 7, 9, 10, -1, 2]
+                 ^
+                 rotation point (index 5, value -1)
+
+left half:  [4, 5, 7, 9, 10]  →  arr[0..4]   (sorted ascending)
+right half: [-1, 2]           →  arr[5..6]   (sorted ascending)
+```
+
+If you know the rotation index, both halves are ordinary sorted arrays — plain binary search works on each.
+
+This trades the per-step "which half is sorted?" reasoning of Solution 1 for an explicit upfront step, making each search itself simpler.
+
+```plaintext
+nums = [4, 5, 7, 9, 10, -1, 2], target = 10
+
+rotation = 5  (index of -1)
+
+binary search [0..4] = [4, 5, 7, 9, 10]:
+  mid=2  7 < 10   →  left=3
+  mid=3  9 < 10   →  left=4
+  mid=4  10 == 10  →  return 4 ✓
+
+nums = [4, 5, 7, 9, 10, -1, 2], target = -1
+
+rotation = 5
+
+binary search [0..4]: not found
+binary search [5..6] = [-1, 2]:
+  mid=5  -1 == -1  →  return 5 ✓
+```
+
+Edge case: if rotation = 0 the array is not rotated. The first call searches `[0..-1]` (empty range, returns -1 immediately) and the second searches the whole array.
+
+### Algorithm
+
+1. Find the rotation index: binary search for the minimum using `nums[mid] > nums[right]` → `left = mid + 1`, else `right = mid`.
+2. Binary search `nums[0..rotation-1]` (left sorted half).
+3. If not found, binary search `nums[rotation..n-1]` (right sorted half).
+4. Return the index found, or `-1`.
+
+### Complexity analysis
+
+- Time complexity: $O(\log n)$ — three passes, each $O(\log n)$.
+- Space complexity: $O(1)$.
+
+```python
+from typing import List
+
+
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        rotation = self._find_rotation(nums)
+
+        result = self._binary_search(nums, target, 0, rotation - 1)
+        if result != -1:
+            return result
+
+        return self._binary_search(nums, target, rotation, len(nums) - 1)
+
+    def _find_rotation(self, nums: List[int]) -> int:
+        left, right = 0, len(nums) - 1
+        while left < right:
+            mid = left + (right - left) // 2
+            if nums[mid] > nums[right]:
+                left = mid + 1
+            else:
+                right = mid
+        return left
+
+    def _binary_search(self, nums: List[int], target: int, left: int, right: int) -> int:
+        while left <= right:
+            mid = left + (right - left) // 2
+            if nums[mid] == target:
+                return mid
+            elif target < nums[mid]:
+                right = mid - 1
+            else:
+                left = mid + 1
         return -1
 ```
