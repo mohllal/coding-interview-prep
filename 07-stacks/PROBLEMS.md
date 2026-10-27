@@ -14,7 +14,6 @@ Three problems covering every use of the pattern.
 
 | #  | Problem                                                              | Variant                   | Difficulty |
 |----|----------------------------------------------------------------------|---------------------------|------------|
-| 00 | [Implementing a Stack](./00-implementing-a-stack.md)                 | The data structure itself | Easy       |
 | 01 | [Balanced Parentheses](./01-balanced-parentheses.md)                 | Matching pairs            | Easy       |
 | 02 | [Reverse a String Using Stack](./02-reverse-a-string-using-stack.md) | Reversal                  | Easy       |
 | 03 | [Decimal to Binary Conversion](./03-decimal-to-binary-conversion.md) | Reversal                  | Easy       |
