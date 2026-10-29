@@ -127,7 +127,79 @@ index 0 (value 3):
 result: [1, 1, 2, 3, 5, 9, 4] ✓  (root = 1 = minimum)
 ```
 
-Why $O(n)$? Most nodes are near the leaves and travel a short distance. Only the root can travel $O(\log n)$ levels; half the nodes are leaves and travel 0.
+#### Why $O(n)$ and not $O(n \log n)$?
+
+**Step 1 — Why push × n is O(n log n)**
+
+When you push each element one by one, every element starts at the very bottom of the tree and might have to bubble all the way up to the root.
+
+The root is $\log n$ levels away. So in the worst case, every one of the $n$ elements travels $\log n$ steps → $n \times \log n$ total.
+
+**Step 2 — Heapify goes the other direction**
+
+Heapify bubbles **down** instead of up. It starts at the last internal node and works toward the root. The key question is: how far does each node actually travel?
+
+That depends on where the node sits. A node can only bubble down as far as the leaves below it — it can't go lower than that.
+
+**Step 3 — Count the work on a small example**
+
+Take a 7-node tree (3 levels). Call bubble-down on every internal node:
+
+```plaintext
+          [root]              ← height 2, can travel at most 2 levels down
+         /      \
+      [   ]    [   ]         ← height 1, can travel at most 1 level down
+      /   \    /   \
+    [L]  [L]  [L]  [L]       ← height 0 (leaves), can't travel at all
+```
+
+| Group       | Count | Max travel | Total work |
+|-------------|-------|------------|------------|
+| Leaves      | 4     | 0          | 0          |
+| Level 1     | 2     | 1          | 2          |
+| Root        | 1     | 2          | 2          |
+| **Total**   |       |            | **4**      |
+
+Compare that to pushing 7 elements: each can travel up to 2 levels → up to 14 total steps. Heapify did at most 4.
+
+**Step 4 — Count swaps per level, not per node**
+
+Each swap moves a node exactly one level down. So the total number of swaps = the total number of "level descents" across all nodes combined.
+
+Instead of asking "how far does each node travel?", ask the equivalent question from the other direction: **for each level, how many nodes ever descend through it?**
+
+A node can only descend through level $k$ if it **started at level $k+1$ or above**. Nodes that start lower than $k+1$ never reach level $k$ going downward, so they don't count.
+
+```plaintext
+                 [root]
+                /      \
+            [   ]      [   ]         ← level h-1: n/2 total nodes from here down
+           /    \      /    \
+         [  ]  [  ]  [  ]  [  ]      ← level h-2: n/4 nodes from here down
+        ...
+        [L][L][L][L][L][L][L][L]     ← leaves (level 0): no descent possible
+```
+
+For each level, the number of nodes that can possibly descend through it:
+
+| Level (from bottom) | Who can descend through it?             | How many?   |
+|---------------------|-----------------------------------------|-------------|
+| 0 → leaves          | Any internal node (started at level 1+) | $\leq n/2$  |
+| 1 → level 0         | Nodes that started at level 2 or above  | $\leq n/4$  |
+| 2 → level 1         | Nodes that started at level 3 or above  | $\leq n/8$  |
+| 3 → level 2         | Nodes that started at level 4 or above  | $\leq n/16$ |
+
+Each row is half the row above it, because each time we go one level higher in the tree, the number of nodes that could have started there halves.
+
+Add them all up:
+
+$$\text{Total swaps} \leq \frac{n}{2} + \frac{n}{4} + \frac{n}{8} + \frac{n}{16} + \cdots$$
+
+That is a geometric series where each term is half the previous. No matter how many levels the tree has, the whole series sums to less than $n$:
+
+$$\frac{n}{2} + \frac{n}{4} + \frac{n}{8} + \cdots = n\left(\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \cdots\right) < n \times 1 = n$$
+
+Total swaps $< n$ → **O(n)**.
 
 ## Complexity
 
