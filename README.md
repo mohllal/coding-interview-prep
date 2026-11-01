@@ -32,6 +32,7 @@ Inside each pattern folder:
 | 09  | [Hash Maps](./09-hash-maps/README.md)                                                   | 5        |
 | 10  | [Tree Level Order Traversal](./10-tree-level-order-traversal/README.md)                 | 14       |
 | 11  | [Tree Depth First Search](./11-tree-depth-first-search/README.md)                       | 7        |
+| 12  | [Graphs](./12-graphs/README.md)                                                         | 9        |
 | 13  | [Matrix Traversal](./13-matrix-traversal/README.md)                                     | 5        |
 | 14  | [Two Heaps](./14-two-heaps/README.md)                                                   | 4        |
 | 16  | [Modified Binary Search](./16-modified-binary-search/README.md)                         | 12       |
