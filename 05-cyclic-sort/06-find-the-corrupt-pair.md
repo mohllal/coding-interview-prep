@@ -1,15 +1,18 @@
 ---
-title: Set Mismatch
-difficulty: 🟢 Easy
+title: Find the Corrupt Pair
+difficulty: Easy
+leetcode_title: Set Mismatch
+leetcode: https://leetcode.com/problems/set-mismatch/
 tags:
   - Array
-  - Cyclic Sort
-url: https://leetcode.com/problems/set-mismatch/
+  - Hash Table
+  - Bit Manipulation
+  - Sorting
 ---
 
 # Find the Corrupt Pair
 
-## Problem Description
+## Problem description
 
 You have a set of integers `s`, which originally contains all the numbers from `1` to `n`. Unfortunately, due to some error, one of the numbers in `s` got duplicated to another number in the set, which results in repetition of one number and loss of another number.
 
@@ -39,6 +42,22 @@ Output: [3,5]
 - `2 <= nums.length <= 10^4`
 - `1 <= nums[i] <= 10^4`
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+One number was replaced by a copy of another, so exactly one value is missing and exactly one appears twice — and they are at the same place.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+After the placement pass, the single index `i` where `nums[i] != i + 1` gives you both answers at once: the duplicate is sitting there, and the missing one is the value that should be.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -56,17 +75,17 @@ After placement, the index `i` where `nums[i] != i + 1` gives both answers:
 2. Scan for the first index `i` where `nums[i] != i + 1`
 3. Return `[nums[i], i + 1]`
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — bounded swaps and one scan.
-- **Space Complexity:** $O(1)$ extra — in-place.
+- Time complexity: $O(n)$ — bounded swaps and one scan.
+- Space complexity: $O(1)$ extra — in-place.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def findCorruptPair(self, nums: List[int]) -> List[int]:
+    def find_corrupt_pair(self, nums: List[int]) -> List[int]:
         n = len(nums)
         i = 0
 

@@ -1,15 +1,16 @@
 ---
-title: First Missing Positive
-difficulty: 🔴 Hard
+title: Find the First Missing Positive Number
+difficulty: Hard
+leetcode_title: First Missing Positive
+leetcode: https://leetcode.com/problems/first-missing-positive/
 tags:
   - Array
-  - Cyclic Sort
-url: https://leetcode.com/problems/first-missing-positive/
+  - Hash Table
 ---
 
-# First Missing Positive
+# Find the First Missing Positive Number
 
-## Problem Description
+## Problem description
 
 Given an unsorted integer array `nums`, return the smallest missing positive integer.
 
@@ -43,6 +44,22 @@ Output: 1
 - `1 <= nums.length <= 10^5`
 - `-2^31 <= nums[i] <= 2^31 - 1`
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+The array may hold negatives and values beyond `n`. None of those can be the answer, because the answer is always in `1..n + 1`.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+So place only the values that have a home, and ignore the rest. The first index without its home value gives the answer; if there is none, the answer is `n + 1`.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -57,36 +74,50 @@ Using cyclic sort, we try to place each value `x` at index `x - 1`. After placem
 2. Scan from left to right; return the first `i + 1` such that `nums[i] != i + 1`
 3. If all positions match, return `n + 1`
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — each value is swapped into place at most once.
-- **Space Complexity:** $O(1)$ — in-place.
+- Time complexity: $O(n)$ — each value is swapped into place at most once.
+- Space complexity: $O(1)$ — in-place.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def firstMissingPositive(self, nums: List[int]) -> int:
+    def first_missing_positive(self, nums: List[int]) -> int:
         n = len(nums)
         i = 0
 
         while i < n:
-          # Value x belongs at index x-1
-          correct_idx = nums[i] - 1
+            correct_idx = nums[i] - 1
+            if 1 <= nums[i] <= n and nums[i] != nums[correct_idx]:
+                nums[i], nums[correct_idx] = nums[correct_idx], nums[i]
+            else:
+                i += 1
 
-          # Rearrange the elements to place each positive integer at its correct index while
-          # skipping negative numbers and numbers greater than the array size
-          if nums[i] > 0 and nums[i] <= n and nums[i] != nums[correct_idx]:
-            nums[i], nums[correct_idx] = nums[correct_idx], nums[i]
-          else:
-            i += 1
+        for i in range(n):
+            if nums[i] != i + 1:
+                return i + 1
 
-        # Find the first index where the element does not match its expected positive value
-        for i, num in enumerate(nums):
-          if num != i + 1:
-            return i + 1
-
-        # If all positions match, return n + 1
         return n + 1
+```
+
+---
+
+## Variation: sorted array
+
+When the input is sorted, no placement pass is needed. Walk a `candidate` counter starting at 1 alongside the array — whenever the current value equals `candidate`, the number exists so we advance.
+
+Any gap means `candidate` is the answer. Negatives, zeros, and duplicates are automatically skipped since they'll never equal the current `candidate`.
+
+```python
+from typing import List
+
+
+def first_missing_positive_sorted(arr: List[int]) -> int:
+    candidate = 1
+    for num in arr:
+        if num == candidate:
+            candidate += 1
+    return candidate
 ```

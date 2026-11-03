@@ -1,15 +1,19 @@
 ---
 title: Find the Duplicate Number
-difficulty: 🟡 Medium
+difficulty: Medium
+leetcode: https://leetcode.com/problems/find-the-duplicate-number/
 tags:
   - Array
-  - Cyclic Sort
-url: https://leetcode.com/problems/find-the-duplicate-number/
+  - Two Pointers
+  - Binary Search
+  - Bit Manipulation
+  - Pigeonhole Principle
+  - Floyd's Cycle Finding Algorithm
 ---
 
 # Find the Duplicate Number
 
-## Problem Description
+## Problem description
 
 Given an array `nums` containing `n + 1` integers where each integer is in the range `1..n` inclusive, there is **exactly one** repeated number. Return this repeated number.
 
@@ -36,6 +40,22 @@ Output: 3
 - `1 <= nums[i] <= n`
 - Exactly one integer is repeated (possibly more than twice).
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+Values are in `1..n` with `n + 1` slots, so at least one value has to repeat. Placement will show you where.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+While placing, the moment you find a value whose home already holds that same value, you have found the duplicate. Note the problem may forbid modifying the array — if so, see the cycle-detection approach.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -52,17 +72,17 @@ If the correct index already contains the same value, then we’ve found the dup
 4. If `nums[correct_idx] == nums[i]`, we’re trying to place a value into a slot that already contains it → return `nums[i]` (duplicate)
 5. Else swap `nums[i]` with `nums[correct_idx]` to place `nums[i]` closer to its correct position (do not increment `i` yet)
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — swaps are bounded by linear moves.
-- **Space Complexity:** $O(1)$ — in-place.
+- Time complexity: $O(n)$ — swaps are bounded by linear moves.
+- Space complexity: $O(1)$ — in-place.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def findDuplicate(self, nums: List[int]) -> int:
+    def find_duplicate(self, nums: List[int]) -> int:
         n = len(nums)
         i = 0
 

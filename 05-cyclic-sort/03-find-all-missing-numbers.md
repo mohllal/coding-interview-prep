@@ -1,17 +1,18 @@
 ---
-title: Find All Numbers Disappeared in an Array
-difficulty: 🟢 Easy
+title: Find all Missing Numbers
+difficulty: Easy
+leetcode_title: Find All Numbers Disappeared in an Array
+leetcode: https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/
 tags:
   - Array
-  - Cyclic Sort
-url: https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/
+  - Hash Table
 ---
 
-# Find All Numbers Disappeared in an Array
+# Find all Missing Numbers
 
-## Problem Description
+## Problem description
 
-Given an array `nums` of length `n` where each `nums[i]` is in the range `1..n`, some numbers appear **twice** and others appear **once**.
+Given an array `nums` of length `n` where each `nums[i]` is in the range `1..n`, some numbers appear twice and others appear once.
 
 Return all the integers in the range `1..n` that **do not** appear in `nums`.
 
@@ -37,6 +38,22 @@ Output: [2]
 - `1 <= n <= 10^5`
 - `1 <= nums[i] <= n`
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+Same placement pass as sorting `1..n` cyclically. The difference is that you no longer stop at the first gap.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+After placing, every index `i` where `nums[i] != i + 1` corresponds to a missing number. Collect them all.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -52,17 +69,17 @@ After this placement pass, any index `i` where `nums[i] != i + 1` means the numb
 3. If `nums[i]` is not at `correct_idx`, swap; otherwise increment `i`
 4. After placement, collect all `i + 1` where `nums[i] != i + 1`
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — each element is swapped into position at most once.
-- **Space Complexity:** $O(1)$ extra — not counting the output list.
+- Time complexity: $O(n)$ — each element is swapped into position at most once.
+- Space complexity: $O(1)$ extra — not counting the output list.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def findDisappearedNumbers(self, nums: List[int]) -> List[int]:
+    def find_disappeared_numbers(self, nums: List[int]) -> List[int]:
         n = len(nums)
         i = 0
 

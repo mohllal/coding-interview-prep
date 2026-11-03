@@ -1,19 +1,21 @@
 ---
-title: Find All Duplicates in an Array
-difficulty: 🟡 Medium
+title: Find all Duplicate Numbers
+difficulty: Medium
+leetcode_title: Find All Duplicates in an Array
+leetcode: https://leetcode.com/problems/find-all-duplicates-in-an-array/
 tags:
   - Array
-  - Cyclic Sort
-url: https://leetcode.com/problems/find-all-duplicates-in-an-array/
+  - Hash Table
+  - Sorting
 ---
 
-# Find All Duplicates in an Array
+# Find all Duplicate Numbers
 
-## Problem Description
+## Problem description
 
-Given an integer array `nums` of length `n` where each integer is in the range `1..n`, some elements appear **twice** and others appear **once**.
+Given an integer array `nums` of length `n` where each integer is in the range `1..n`, some elements appear twice and others appear once.
 
-Return an array of all the integers that appear **twice**.
+Return an array of all the integers that appear twice.
 
 ## Examples
 
@@ -45,6 +47,22 @@ Output: []
 - `1 <= nums[i] <= n`
 - Each integer appears once or twice.
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+Every value belongs at a specific index, and each index can only hold one. Duplicates are the values left stranded.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+Place everything you can, then scan: any index holding a value that is not its home value is holding a duplicate.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -58,17 +76,17 @@ After the placement pass, any index `i` where `nums[i] != i + 1` means `nums[i]`
 1. Run cyclic sort swaps placing `x` at index `x - 1` when possible
 2. After placement, collect all values `nums[i]` where `nums[i] != i + 1`
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — linear number of swaps.
-- **Space Complexity:** $O(1)$ extra — excluding the output list.
+- Time complexity: $O(n)$ — linear number of swaps.
+- Space complexity: $O(1)$ extra — excluding the output list.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def findDuplicates(self, nums: List[int]) -> List[int]:
+    def find_duplicates(self, nums: List[int]) -> List[int]:
         n = len(nums)
         i = 0
 

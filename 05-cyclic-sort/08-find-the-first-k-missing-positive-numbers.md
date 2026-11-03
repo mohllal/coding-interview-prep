@@ -1,15 +1,16 @@
 ---
 title: Find the First K Missing Positive Numbers
-difficulty: 🔴 Hard
+difficulty: Easy
+leetcode_title: Kth Missing Positive Number
+leetcode: https://leetcode.com/problems/kth-missing-positive-number/
 tags:
   - Array
-  - Cyclic Sort
-  - Hash Set
+  - Binary Search
 ---
 
 # Find the First K Missing Positive Numbers
 
-## Problem Description
+## Problem description
 
 Given an unsorted array `nums` (which can contain duplicates and negative numbers) and an integer `k`, return the first `k` missing positive numbers.
 
@@ -45,6 +46,22 @@ Explanation: The smallest missing positive numbers are 1 and 2.
 - `1 <= k`
 - `nums` may contain duplicates and negative values
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+Start with the placement pass from the first-missing-positive problem, but do not stop at the first gap.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+After the array runs out you may still need more numbers. Those continue past `n`, but you must skip any that are already present as out-of-range values — so remember what those were.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -55,58 +72,83 @@ That gives us missing numbers within `1..n`. If we still need more, the remainin
 
 ### Algorithm
 
-1. Run cyclic sort placing any value `x` in `1..n` to index `x - 1`
-2. Scan indices from `0..n-1`:
-   - If `nums[i] != i + 1`, add `i + 1` to the answer
-   - Add `nums[i]` to an `extras` set (values that are out of place / duplicates)
-   - Stop if we already have `k` missing numbers
-3. If we still need more, append numbers starting from `n + 1` upward, skipping any value present in `extras`, until we have `k`
+Three distinct phases:
 
-### Complexity Analysis
+1. **Placement**: cyclic-sort values in `1..n` to their home index (`x → x - 1`). Skip out-of-range values (negatives, zeros, values > n) — they have no home. Also skip duplicates trying to land on a slot already occupied by the same value.
+2. **Scan within `1..n`**: any index `i` where `nums[i] != i + 1` means `i + 1` never arrived — it's missing. Collect any out-of-range values (`> n`) found sitting in those wrong slots into an `extras` set; those could appear as candidates later and must be skipped.
+3. **Extend beyond `n`**: if we still need more missing numbers, count upward from `n + 1`, skipping anything in `extras`.
 
-- **Time Complexity:** $O(n + k)$ — $O(n)$ for placement and scan, plus up to $O(k)$ to extend beyond `n`.
-- **Space Complexity:** $O(n)$ — for the `extras` set (used to avoid returning existing values), plus the output list.
+Why `extras` only tracks values `> n`: after placement, a slot's displaced value is either a duplicate (already counted elsewhere) or a value that was never placeable. Duplicates ≤ n can't appear as candidates since we only count upward from `n + 1`. Only values `> n` can collide.
+
+### Complexity analysis
+
+- Time: $O(n + k)$ — $O(n)$ for placement and scan, plus up to $O(k)$ to extend beyond `n`.
+- Space: $O(n)$ — `extras` set, plus the output list.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def firstKMissingPositive(self, nums: List[int], k: int) -> List[int]:
+    def first_k_missing_positive(self, nums: List[int], k: int) -> List[int]:
         n = len(nums)
         i = 0
 
+        # Phase 1: place every in-range value at its home index
         while i < n:
-          # Value x belongs at index x-1
-          correct_idx = nums[i] - 1
+            correct_idx = nums[i] - 1
+            if 1 <= nums[i] <= n and nums[i] != nums[correct_idx]:
+                nums[i], nums[correct_idx] = nums[correct_idx], nums[i]
+            else:
+                i += 1  # out-of-range, duplicate, or already home — move on
 
-          # Rearrange the elements to place each positive integer at its correct index while
-          # skipping negative numbers and numbers greater than the array size
-          if nums[i] > 0 and nums[i] <= n and nums[i] != nums[correct_idx]:
-            nums[i], nums[correct_idx] = nums[correct_idx], nums[i]
-          else:
-            i += 1
-
+        # Phase 2: every mismatch within 1..n marks a missing number
         missing = []
         extras = set()
 
-        for i, num in enumerate(nums):
-            # Any index i not holding i+1 means i+1 is missing
-            if num != i + 1:
+        for i in range(n):
+            if nums[i] != i + 1:
                 missing.append(i + 1)
-                extras.add(num) # Track values that exist so we can skip them later
+                if nums[i] > n:             # only values > n can collide with future candidates
+                    extras.add(nums[i])
 
-                # If we have found k missing numbers, return the result
                 if len(missing) == k:
                     return missing
 
+        # Phase 3: remaining missing positives are beyond n — skip any already in the array
         candidate = n + 1
         while len(missing) < k:
-            # Remaining missing positives are > n; skip ones that already exist in the array
             if candidate not in extras:
                 missing.append(candidate)
-
             candidate += 1
 
         return missing
+```
+
+---
+
+## Variation: sorted array
+
+When the input is already sorted, no cyclic sort is needed. We walk a `candidate` counter (starting at 1) alongside an index into `arr`. If `arr[i] == candidate`, the number exists — advance `i`. Otherwise `candidate` is missing — collect it.
+
+Phases 2 and 3 from the unsorted solution merge into one loop: the same pass naturally continues past the end of the array without needing an `extras` set, because the array is already in order and we're reading from it directly.
+
+```python
+from typing import List
+
+
+def first_k_missing_sorted(arr: List[int], k: int) -> List[int]:
+    missing = []
+    candidate = 1
+    i = 0
+
+    while len(missing) < k:
+        if i < len(arr) and arr[i] == candidate:
+            i += 1          # candidate exists in arr — not missing
+        else:
+            missing.append(candidate)   # candidate is absent — it's missing
+
+        candidate += 1
+
+    return missing
 ```

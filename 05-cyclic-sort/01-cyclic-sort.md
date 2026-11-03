@@ -1,20 +1,20 @@
 ---
 title: Cyclic Sort
-difficulty: 🟢 Easy
+difficulty: Easy
+leetcode_title: Find All Numbers Disappeared in an Array
+leetcode: https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/
 tags:
   - Array
-  - Sorting
-  - Cyclic Sort
-url: https://www.geeksforgeeks.org/dsa/sort-array-contains-1-n-values-set-2/
+  - Hash Table
 ---
 
 # Cyclic Sort
 
-## Problem Description
+## Problem description
 
 You are given an array `nums` of length `n` containing **all distinct numbers from `1..n` in arbitrary order**.
 
-Sort the array **in-place** in $O(n)$ time using $O(1)$ extra space.
+Sort the array in-place in $O(n)$ time using $O(1)$ extra space.
 
 ## Examples
 
@@ -44,6 +44,22 @@ Output: [1, 2, 3, 4, 5, 6]
 - `n == len(nums)`
 - `nums` is a permutation of `1..n`
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+The values are a permutation of `1..n`, so you never have to *search* for where a number belongs — you can compute it.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+Repeatedly swap the value at `i` to its home index until index `i` holds the right value. Think about whether `i` should advance after a swap.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -60,10 +76,10 @@ If the value at index `i` isn’t in the right place yet, we swap it into its co
 4. Otherwise, increment `i`
 5. Continue until `i` reaches the end
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — each element is swapped into its final position at most once.
-- **Space Complexity:** $O(1)$ — in-place swaps.
+- Time complexity: $O(n)$ — each element is swapped into its final position at most once.
+- Space complexity: $O(1)$ — in-place swaps.
 
 ```python
 from typing import List

@@ -1,19 +1,22 @@
 ---
-title: Missing Number
-difficulty: 🟢 Easy
+title: Find the Missing Number
+difficulty: Easy
+leetcode_title: Missing Number
+leetcode: https://leetcode.com/problems/missing-number/
 tags:
   - Array
+  - Hash Table
   - Math
+  - Binary Search
   - Bit Manipulation
-  - Cyclic Sort
-url: https://leetcode.com/problems/missing-number/
+  - Sorting
 ---
 
-# Missing Number
+# Find the Missing Number
 
-## Problem Description
+## Problem description
 
-Given an array `nums` containing `n` **distinct** numbers in the range `[0, n]`, return the **only** number in the range that is missing from the array.
+Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return the **only** number in the range that is missing from the array.
 
 ## Examples
 
@@ -45,6 +48,22 @@ Output: 8
 - `0 <= nums[i] <= n`
 - All the numbers of `nums` are unique.
 
+## Hints
+
+<details>
+<summary>Hint 1</summary>
+
+The sum formula gives an $O(n)$ answer immediately. The cyclic-sort route is worth knowing because it survives changes the sum trick does not.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+Place every value at its home index, then scan for the one index whose value never arrived. Watch the bound: with the range `0..n` there is no slot for `n` itself.
+
+</details>
+
 ## Solution
 
 ### Intuition
@@ -59,17 +78,17 @@ We keep swapping `nums[i]` into its correct index as long as `nums[i]` is a vali
 2. Scan the array; return the first index `i` where `nums[i] != i`
 3. If all indices match, return `n`
 
-### Complexity Analysis
+### Complexity analysis
 
-- **Time Complexity:** $O(n)$ — each element is moved into place at most once.
-- **Space Complexity:** $O(1)$ — in-place swaps.
+- Time complexity: $O(n)$ — each element is moved into place at most once.
+- Space complexity: $O(1)$ — in-place swaps.
 
 ```python
 from typing import List
 
 
 class Solution:
-    def missingNumber(self, nums: List[int]) -> int:
+    def missing_number(self, nums: List[int]) -> int:
         n = len(nums)
         i = 0
 
