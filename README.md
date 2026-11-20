@@ -35,6 +35,7 @@ Inside each pattern folder:
 | 12  | [Graphs](./12-graphs/README.md)                                                         | 9        |
 | 13  | [Matrix Traversal](./13-matrix-traversal/README.md)                                     | 5        |
 | 14  | [Two Heaps](./14-two-heaps/README.md)                                                   | 4        |
+| 15  | [Bitwise XOR](./15-bitwise-xor/README.md)                                               | 4        |
 | 16  | [Modified Binary Search](./16-modified-binary-search/README.md)                         | 12       |
 | 18  | [Top K Elements](./18-top-k-elements/README.md)                                         | 14       |
 | 29  | [Prefix Sum](./29-prefix-sum/README.md)                                                 | 7        |
